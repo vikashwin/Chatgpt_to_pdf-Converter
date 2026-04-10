@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PDF Export Settings</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    body { 
+      width: 380px; 
+      padding: 25px; 
+      font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: #2d3748;
+      background: #f8fafc;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .back-button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #64748b;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    .back-button:hover {
+      background: #e2e8f0;
+    }
+    h2 { 
+      color: #10a37f; 
+      margin: 0;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-grow: 1;
+    }
+    h2:before {
+      content: "";
+      display: block;
+      width: 24px;
+      height: 24px;
+      background-image: url('icon.png');
+      background-size: contain;
+    }
+    .settings-group {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    label { 
+      display: flex; 
+      margin: 18px 0; 
+      align-items: center;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-right: 12px;
+      accent-color: #10a37f;
+      cursor: pointer;
+    }
+    select {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin-top: 6px;
+      background: white;
+      font-size: 14px;
+    }
+    button { 
+      background: #10a37f; 
+      color: white; 
+      border: none; 
+      padding: 12px 20px; 
+      margin-top: 10px; 
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(16, 163, 127, 0.2);
+    }
+    button:hover {
+      background: #0e8e6d;
+      transform: translateY(-1px);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    #status {
+      margin-top: 15px;
+      color: #10a37f;
+      font-weight: 600;
+      text-align: center;
+      font-size: 14px;
+      min-height: 20px;
+    }
+    .setting-description {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+      margin-left: 30px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .footer-link {
+      color: #64748b;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .footer-link:hover {
+      color: #10a37f;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <button class="back-button" id="backButton">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back
+    </button>
+    <h2>PDF Export Settings</h2>
+  </div>
+  
+  <div class="settings-group">
+    <label>
+      <input type="checkbox" id="removeHeaderFooter"> Remove headers/footers
+    </label>
+    <div class="setting-description">Removes page numbers and website headers from the PDF</div>
+    
+    <label>
+      <input type="checkbox" id="removeBackground"> Remove background colors
+    </label>
+    <div class="setting-description">Improves readability for printing</div>
+    
+    <label>
+      <input type="checkbox" id="preserveFormatting" checked> Preserve code formatting
+    </label>
+    <div class="setting-description">Maintains syntax highlighting for code blocks</div>
+  </div>
+  
+  <div class="settings-group">
+    <label>
+      Page margin:
+      <select id="marginSize">
+        <option value="10mm">Small (10mm)</option>
+        <option value="15mm" selected>Medium (15mm)</option>
+        <option value="20mm">Large (20mm)</option>
+      </select>
+    </label>
+    
+    <label>
+      Paper size:
+      <select id="paperSize">
+        <option value="A4" selected>A4 (210 × 297mm)</option>
+        <option value="Letter">Letter (8.5 × 11in)</option>
+        <option value="Legal">Legal (8.5 × 14in)</option>
+        <option value="A5">A5 (148 × 210mm)</option>
+      </select>
+    </label>
+    
+    <label>
+      Page orientation:
+      <select id="pageOrientation">
+        <option value="portrait" selected>Portrait</option>
+        <option value="landscape">Landscape</option>
+      </select>
+    </label>
+  </div>
+  
+  <button id="saveConfig">Save Settings</button>
+  <div id="status"></div>
+
+  
+  <script src="options.js"></script>
+</body>
+</html>

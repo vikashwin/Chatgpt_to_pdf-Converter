@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "ChatGPT to PDF converter",
+    "version": "1.0",
+    "description": "Save ChatGPT content into PDF",
+    "icons": {
+      "48": "icon.png"
+    },
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": "icon.png"
+    },
+    "options_page": "options.html",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "storage"
+    ],
+    "host_permissions": [
+         "https://chat.openai.com/*",
+         "https://*.chat.openai.com/*"
+      ]
+  }
+  
